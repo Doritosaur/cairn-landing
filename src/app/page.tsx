@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
 
 const REPO = "https://github.com/Doritosaur/cairn";
+const DOWNLOAD = `${REPO}/releases`;
 const nav = [
   { label: "features", href: "#features" },
   { label: "assistant", href: "#assistant" },
@@ -75,7 +76,7 @@ export default function Home() {
           Cairn is a local-first desktop workspace for solo project work. Everything lives in one SQLite file on your machine.
         </p>
         <div style={{ "--enter-delay": "360ms" } as React.CSSProperties} className="enter mt-6 flex items-center gap-4">
-          <Button className="lift bg-sky-400 font-bold text-black hover:bg-sky-300">download Cairn</Button>
+          <Button nativeButton={false} render={<a href={DOWNLOAD} target="_blank" rel="noopener noreferrer" />} className="lift bg-sky-400 font-bold text-black hover:bg-sky-300">download Cairn</Button>
           <a href={REPO} target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-foreground">read the docs →</a>
         </div>
         <div style={{ "--enter-delay": "520ms" } as React.CSSProperties} className="enter">
@@ -126,7 +127,7 @@ export default function Home() {
           ))}
         </Reveal>
         <Reveal delay={250}>
-          <Button className="lift mt-8 bg-sky-400 font-bold text-black hover:bg-sky-300">download Cairn</Button>
+          <Button nativeButton={false} render={<a href={DOWNLOAD} target="_blank" rel="noopener noreferrer" />} className="lift mt-8 bg-sky-400 font-bold text-black hover:bg-sky-300">download Cairn</Button>
         </Reveal>
       </section>
 
@@ -225,7 +226,7 @@ export default function Home() {
             <p className="mt-4 max-w-xs text-sm text-muted-foreground">
               A local-first desktop workspace for your projects. Tasks, notes, decisions and an assistant, in one SQLite file on your machine.
             </p>
-            <Button size="sm" className="lift mt-6 bg-sky-400 font-bold text-black hover:bg-sky-300">download Cairn</Button>
+            <Button nativeButton={false} render={<a href={DOWNLOAD} target="_blank" rel="noopener noreferrer" />} size="sm" className="lift mt-6 bg-sky-400 font-bold text-black hover:bg-sky-300">download Cairn</Button>
           </div>
           {footerLinks.map((col) => (
             <nav key={col.title} aria-label={col.title}>
