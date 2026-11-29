@@ -11,6 +11,25 @@ const nav = [
   { label: "changelog", href: `${REPO}/blob/main/CHANGELOG.md`, external: true },
   { label: "docs", href: REPO, external: true },
 ];
+type FooterLink = { label: string; href: string; external?: boolean };
+const footerLinks: { title: string; links: FooterLink[] }[] = [
+  {
+    title: "Product",
+    links: [
+      { label: "Features", href: "#features" },
+      { label: "Assistant", href: "#assistant" },
+      { label: "Notes", href: "#notes" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "Documentation", href: REPO, external: true },
+      { label: "Changelog", href: `${REPO}/blob/main/CHANGELOG.md`, external: true },
+      { label: "Source on GitHub", href: REPO, external: true },
+    ],
+  },
+];
 const stack = ["Tauri 2", "Rust", "React 19", "SQLite", "FTS5", "TipTap", "Radix UI", "Ollama", "Anthropic"];
 
 function Feature({ title, body, delay = 0 }: { title: string; body: string; delay?: number }) {
@@ -196,27 +215,48 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <section className="mx-auto max-w-5xl px-6 pb-24">
-        <Reveal variant="scale">
-        <div className="relative overflow-hidden bg-neutral-700 p-10 md:p-16">
-          <div className="max-w-xs bg-black p-8">
-            <h2 className="text-3xl font-medium leading-tight">
-              Try
-              <br />
+      <footer className="relative mt-8 overflow-hidden border-t border-white/10">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 pb-10 pt-14 md:grid-cols-[2fr_1fr_1fr]">
+          <div>
+            <a href="#top" className="flex items-center gap-2 font-semibold tracking-[-0.02em]">
+              <Image src="/logo.svg" alt="" width={24} height={24} className="size-6" />
               Cairn
-            </h2>
-            <p className="mt-3 text-xs text-muted-foreground">
-              Light and true-black dark themes, your own accent colour and custom themes. Free to try on Windows, with macOS and Linux builds via Tauri.
+            </a>
+            <p className="mt-4 max-w-xs text-sm text-muted-foreground">
+              A local-first desktop workspace for your projects. Tasks, notes, decisions and an assistant, in one SQLite file on your machine.
             </p>
-            <Button size="sm" className="lift mt-5 bg-sky-400 font-bold text-black hover:bg-sky-300">download Cairn</Button>
+            <Button size="sm" className="lift mt-6 bg-sky-400 font-bold text-black hover:bg-sky-300">download Cairn</Button>
           </div>
-          <div className="float-slow absolute right-24 top-10 size-12 bg-sky-400/80" />
-          <div className="float-slower absolute bottom-10 right-16 size-16 bg-white/30" />
+          {footerLinks.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/50">{col.title}</h3>
+              <ul className="mt-4 space-y-3 text-sm">
+                {col.links.map((l) => (
+                  <li key={l.label}>
+                    <a
+                      href={l.href}
+                      {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
-        </Reveal>
-      </section>
-
-      <footer className="mx-auto max-w-6xl px-6 py-10 font-mono text-xs tracking-[0.04em] text-muted-foreground">© 2026 Cairn</footer>
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 border-t border-white/10 px-6 py-6 font-mono text-xs tracking-[0.04em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 Cairn</p>
+          <p>Your data stays on your machine.</p>
+        </div>
+        <div
+          aria-hidden
+          className="pointer-events-none select-none bg-gradient-to-b from-white/[0.07] to-transparent bg-clip-text text-center text-[clamp(6rem,26vw,22rem)] font-semibold leading-[0.8] tracking-[-0.06em] text-transparent"
+        >
+          Cairn
+        </div>
+      </footer>
     </main>
   );
 }
