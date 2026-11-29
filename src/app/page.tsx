@@ -1,69 +1,222 @@
+import { AppleIcon, LinuxIcon, WindowsIcon } from "@/components/os-icons";
 import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/reveal";
+
+const REPO = "https://github.com/Doritosaur/cairn";
+const nav = [
+  { label: "features", href: "#features" },
+  { label: "assistant", href: "#assistant" },
+  { label: "notes", href: "#notes" },
+  { label: "changelog", href: `${REPO}/blob/main/CHANGELOG.md`, external: true },
+  { label: "docs", href: REPO, external: true },
+];
+const stack = ["Tauri 2", "Rust", "React 19", "SQLite", "FTS5", "TipTap", "Radix UI", "Ollama", "Anthropic"];
+
+function Feature({ title, body, delay = 0 }: { title: string; body: string; delay?: number }) {
+  return (
+    <Reveal delay={delay} className="space-y-2">
+      <h3 className="text-sm font-medium tracking-[-0.01em]">{title}</h3>
+      <p className="text-sm text-muted-foreground">{body}</p>
+    </Reveal>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <main id="top" className="relative min-h-screen overflow-hidden bg-[#0a0a0a] text-foreground [background-image:linear-gradient(rgba(255,255,255,.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.03)_1px,transparent_1px)] [background-size:48px_48px] grid-drift">
+      <header style={{ "--enter-delay": "0ms" } as React.CSSProperties} className="enter mx-auto flex h-14 max-w-6xl items-center justify-between px-6 text-sm">
+        <div className="flex items-center gap-10">
+          <a href="#top" className="flex items-center gap-2 font-semibold tracking-[-0.02em]">
+            <Image src="/logo.svg" alt="" width={24} height={24} className="size-6" priority />
+            Cairn
+          </a>
+          <nav className="hidden gap-6 text-muted-foreground md:flex">
+            {nav.map((n) => (
+              <a
+                key={n.label}
+                href={n.href}
+                {...(n.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="transition-colors hover:text-foreground"
+              >
+                {n.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </header>
+
+      <section className="mx-auto max-w-6xl px-6 pt-16">
+        <h1 style={{ "--enter-delay": "120ms" } as React.CSSProperties} className="enter max-w-xl text-2xl font-medium leading-[1.15] tracking-[-0.03em] md:text-3xl">
+          one place for your projects
+          <br />
+          <span className="text-muted-foreground">tasks, notes, decisions and an assistant that knows them all</span>
+        </h1>
+        <p style={{ "--enter-delay": "240ms" } as React.CSSProperties} className="enter mt-4 max-w-md text-sm text-muted-foreground">
+          Cairn is a local-first desktop workspace for solo project work. Everything lives in one SQLite file on your machine.
+        </p>
+        <div style={{ "--enter-delay": "360ms" } as React.CSSProperties} className="enter mt-6 flex items-center gap-4">
+          <Button className="lift bg-sky-400 font-bold text-black hover:bg-sky-300">download Cairn</Button>
+          <a href={REPO} target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-foreground">read the docs →</a>
+        </div>
+        <div style={{ "--enter-delay": "520ms" } as React.CSSProperties} className="enter">
         <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/hero.webp"
+          alt="Cairn app showing the My tasks list with the assistant sidebar open"
+          width={2552}
+          height={1325}
           priority
+          sizes="(min-width: 1152px) 1104px, 100vw"
+          className="mt-12 w-full rounded-lg border border-white/10"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-4xl px-6 py-24 text-center">
+        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">built with</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-x-10 gap-y-6 font-mono text-xs uppercase tracking-[0.08em] text-white/40">
+          {stack.map((l, i) => <Reveal as="span" key={l} delay={i * 50}>{l}</Reveal>)}
+        </div>
+      </section>
+
+      <section id="features" className="mx-auto max-w-3xl scroll-mt-16 px-6 py-16 text-center">
+        <Reveal>
+        <h2 className="text-3xl font-medium leading-[1.15] tracking-[-0.03em] md:text-4xl">
+          Fast, keyboard-first
+          <br />
+          <span className="text-muted-foreground">plan in tasks, think in markdown notes</span>
+        </h2>
+        <p className="mx-auto mt-4 max-w-md text-sm text-muted-foreground">
+          List, board and calendar views, saved filters, labels, checklists, a command palette (Ctrl+K) and shortcuts for everything.
+        </p>
+        </Reveal>
+        <Reveal delay={150} className="mx-auto mt-10 flex w-fit gap-2 rounded-2xl border border-white/10 bg-white/5 p-2">
+          {[
+            { name: "macOS", Icon: AppleIcon, color: "text-white" },
+            { name: "Windows", Icon: WindowsIcon, color: "" },
+            { name: "Linux", Icon: LinuxIcon, color: "" },
+          ].map(({ name, Icon, color }) => (
+            <div
+              key={name}
+              title={name}
+              className="lift flex size-12 items-center justify-center rounded-xl border border-white/10 bg-white/5 hover:bg-white/10"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              <Icon className={`size-6 ${color}`} />
+              <span className="sr-only">{name}</span>
+            </div>
+          ))}
+        </Reveal>
+        <Reveal delay={250}>
+          <Button className="lift mt-8 bg-sky-400 font-bold text-black hover:bg-sky-300">download Cairn</Button>
+        </Reveal>
+      </section>
+
+      <section id="notes" className="mx-auto max-w-5xl scroll-mt-16 px-6 py-24">
+        <Reveal>
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">notes</p>
+          <h2 className="mt-3 text-3xl font-medium leading-[1.15] tracking-[-0.03em] md:text-4xl">
+            write it down,
+            <br />
+            <span className="text-muted-foreground">link it to the work</span>
+          </h2>
+          <p className="mt-4 max-w-sm text-sm text-muted-foreground">
+            Markdown notes live next to your tasks and decisions in every project. Label them, link them with [[mentions]], attach files and see every backlink.
           </p>
+        </Reveal>
+        <Reveal variant="scale" delay={100}>
+          <Image
+            src="/notes.webp"
+            alt="Cairn notes tab with a markdown editor, labels, links and attachments"
+            width={2558}
+            height={1327}
+            sizes="(min-width: 1024px) 976px, 100vw"
+            className="mt-12 w-full rounded-lg border border-white/10"
+          />
+        </Reveal>
+      </section>
+
+      <section className="mx-auto grid max-w-5xl gap-10 px-6 pb-24 md:grid-cols-2">
+        <Feature title="workflow profiles" body="Define your own task statuses, effort sizes (XS to XL) and repeating cycles once, then share them across projects." />
+        <Feature title="linked thinking" body="Link tasks, notes, people and decisions with [[mentions]]. Every item shows its backlinks." delay={120} />
+      </section>
+
+      <section id="assistant" className="mx-auto max-w-5xl scroll-mt-16 px-6 py-24">
+        <div className="grid items-center gap-16 md:grid-cols-2">
+          <div>
+            <Reveal>
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">assistant</p>
+            <h2 className="mt-3 text-3xl font-medium leading-[1.15] tracking-[-0.03em] md:text-4xl">
+              an assistant that works
+              <br />
+              with your project data
+            </h2>
+            <p className="mt-4 max-w-sm text-sm text-muted-foreground">
+              Open it with Ctrl+Shift+A. Run a local model through Ollama or bring your own Anthropic key, stored in your OS keychain.
+            </p>
+            </Reveal>
+            <div className="mt-16 grid gap-8">
+              <Feature title="you approve every change" body="The assistant only suggests. Nothing is created or edited until you accept it, and you can undo afterwards." />
+              <Feature title="notes to tasks, weekly digest" body="Turn meeting notes into tasks, get a weekly digest, or ask read-only questions across every project." delay={120} />
+            </div>
+          </div>
+          <Reveal variant="scale" delay={150}>
+          <Image
+            src="/assistant.webp"
+            alt="Cairn assistant sidebar writing a weekly digest for a project"
+            width={517}
+            height={1270}
+            sizes="(min-width: 768px) 448px, 100vw"
+            className="mx-auto max-h-[640px] w-auto rounded-lg border border-white/10"
+          />
+          </Reveal>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-6 py-24">
+        <Reveal>
+        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">stay on top of it</p>
+        <h2 className="mt-3 text-3xl font-medium leading-[1.15] tracking-[-0.03em] md:text-4xl">
+          know what needs you today,
+          <br />
+          without opening every project
+        </h2>
+        <p className="mt-4 max-w-sm text-sm text-muted-foreground">
+          The Today and Review screens surface what is due, overdue or stale across all projects, and a decision log keeps track of what you chose and why. Plus a 1:1 agenda for each person you manage.
+        </p>
+        </Reveal>
+        <Reveal variant="scale" delay={100}>
+        <Image
+          src="/overview.webp"
+          alt="Cairn project overview with progress, milestones, recent activity and the assistant sidebar"
+          width={2551}
+          height={1333}
+          sizes="(min-width: 1024px) 976px, 100vw"
+          className="mt-12 w-full rounded-lg border border-white/10"
+        />
+        </Reveal>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-6 pb-24">
+        <Reveal variant="scale">
+        <div className="relative overflow-hidden bg-neutral-700 p-10 md:p-16">
+          <div className="max-w-xs bg-black p-8">
+            <h2 className="text-3xl font-medium leading-tight">
+              Try
+              <br />
+              Cairn
+            </h2>
+            <p className="mt-3 text-xs text-muted-foreground">
+              Light and true-black dark themes, your own accent colour and custom themes. Free to try on Windows, with macOS and Linux builds via Tauri.
+            </p>
+            <Button size="sm" className="lift mt-5 bg-sky-400 font-bold text-black hover:bg-sky-300">download Cairn</Button>
+          </div>
+          <div className="float-slow absolute right-24 top-10 size-12 bg-sky-400/80" />
+          <div className="float-slower absolute bottom-10 right-16 size-16 bg-white/30" />
         </div>
-      </main>
-    </div>
+        </Reveal>
+      </section>
+
+      <footer className="mx-auto max-w-6xl px-6 py-10 font-mono text-xs tracking-[0.04em] text-muted-foreground">© 2026 Cairn</footer>
+    </main>
   );
 }
